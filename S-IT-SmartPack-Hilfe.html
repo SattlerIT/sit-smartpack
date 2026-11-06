@@ -163,7 +163,8 @@ ebenfalls.</p>
 <p><b>Vor dem Start geprüft:</b> Ist das Ziellaufwerk mit FAT32 formatiert und die Quelle größer
 als 4 GB, erscheint ein Hinweis – FAT32 erlaubt keine größeren Dateien. Ebenso wird geprüft, ob
 genug Speicher frei ist. Liegt im Zielordner bereits eine Datei gleichen Namens, fragt SmartPack,
-ob sie ersetzt werden soll.</p>
+ob sie ersetzt werden soll. Ersetzt wird sie erst, wenn die neue Datei fertig ist; bis dahin
+entsteht diese unter dem Namen <code>….part</code>. Das gilt auch für Archive.</p>
 <p>Unten auf der Seite zeigt eine Zeile, ob <code>oscdimg.exe</code> vorhanden ist. Fehlt die
 Datei, öffnet ein Klick auf diese Zeile die Anleitung zur Beschaffung. Mit
 <span class="ui">Als Kurzwahl speichern</span> rechts daneben wird die Zusammenstellung auf
@@ -181,8 +182,9 @@ gebildet. Ohne Haken lässt er sich über <span class="ui">Speichern unter …</
 <li><span class="ui">Passwort</span>: verschlüsselt das Archiv. Das Passwort wird nicht
 gespeichert und ist für das Entpacken erforderlich.</li>
 <li><span class="ui">Quelle nach dem Erstellen des Archivs löschen</span>: Die Quellordner werden
-erst nach erfolgreichem Abschluss gelöscht, nach einer Rückfrage. Fehlen Dateien im Archiv oder
-ist die Prüfung nicht bestanden, bleibt die Quelle unverändert.</li>
+erst nach erfolgreichem Abschluss gelöscht, nach einer Rückfrage. Das Archiv wird dabei immer
+geprüft, auch ohne den Haken in den Einstellungen. Fehlen Dateien im Archiv oder ist die Prüfung
+nicht bestanden, bleibt die Quelle unverändert.</li>
 </ul>
 </div>
 <p>Dateien, die gerade von einem anderen Programm geöffnet sind, werden nach Möglichkeit
@@ -276,7 +278,8 @@ waren. SmartPack zeigt diesen Hinweis an, sobald ein Eintrag auf einem solchen S
 <div class="card">
 <h3>Ergebnis prüfen</h3>
 <p>Der Haken <span class="ui">Ergebnis nach dem Erstellen prüfen</span> in den Einstellungen
-gilt für 7z- und ZIP-Archive, auch bei der Kurzwahl:</p>
+gilt für 7z- und ZIP-Archive, auch bei der Kurzwahl. Wird die Quelle nach dem Erstellen
+gelöscht, wird immer geprüft:</p>
 <ul>
 <li>Archive werden vollständig gelesen, jede Datei wird anhand ihrer Prüfsumme kontrolliert.
 Das dauert etwa so lange wie einmal entpacken.</li>

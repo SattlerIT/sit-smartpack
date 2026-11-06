@@ -162,7 +162,9 @@ betreffende bestand. Eén bronmap heeft geen tussenmap nodig; 7z- en ZIP-archiev
 <p><b>Vóór de start gecontroleerd:</b> Is het doelstation met FAT32 geformatteerd en de bron
 groter dan 4 GB, dan verschijnt een melding – FAT32 staat geen grotere bestanden toe. Ook wordt
 gecontroleerd of er genoeg ruimte vrij is. Staat er in de doelmap al een bestand met dezelfde
-naam, dan vraagt SmartPack of het moet worden vervangen.</p>
+naam, dan vraagt SmartPack of het moet worden vervangen. Het wordt pas vervangen wanneer het
+nieuwe bestand klaar is; tot dan ontstaat dit onder de naam <code>….part</code>. Dat geldt ook
+voor archieven.</p>
 <p>Onderaan de pagina toont een regel of <code>oscdimg.exe</code> aanwezig is. Ontbreekt het
 bestand, dan opent een klik op deze regel de handleiding om het te verkrijgen. Met
 <span class="ui">Als snelkeuze opslaan</span> rechts daarnaast komt de selectie op een
@@ -180,7 +182,8 @@ tijd. Zonder vinkje is hij vrij te kiezen via <span class="ui">Opslaan als …</
 <li><span class="ui">Wachtwoord</span>: versleutelt het archief. Het wachtwoord wordt niet
 opgeslagen en is nodig om uit te pakken.</li>
 <li><span class="ui">Bron verwijderen nadat het archief is gemaakt</span>: de bronmappen worden
-pas na een geslaagde afronding verwijderd, na een bevestiging. Ontbreken er bestanden in het
+pas na een geslaagde afronding verwijderd, na een bevestiging. Het archief wordt daarbij altijd
+gecontroleerd, ook zonder het vinkje in de instellingen. Ontbreken er bestanden in het
 archief of is de controle niet geslaagd, dan blijft de bron ongewijzigd.</li>
 </ul>
 </div>
@@ -274,7 +277,8 @@ zodra een item op zo'n opslag staat.</p>
 <div class="card">
 <h3>Resultaat controleren</h3>
 <p>Het vinkje <span class="ui">Resultaat na het maken controleren</span> in de instellingen geldt
-voor 7z- en ZIP-archieven, ook bij de snelkeuze:</p>
+voor 7z- en ZIP-archieven, ook bij de snelkeuze. Wordt de bron na het maken verwijderd, dan
+wordt altijd gecontroleerd:</p>
 <ul>
 <li>Archieven worden volledig gelezen; elk bestand wordt aan de hand van zijn controlesom
 gecontroleerd. Dat duurt ongeveer even lang als één keer uitpakken.</li>

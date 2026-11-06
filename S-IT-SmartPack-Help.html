@@ -160,7 +160,8 @@ concerned. A single source folder needs no staging folder; neither do 7z and ZIP
 <p><b>Checked before starting:</b> If the destination drive is formatted with FAT32 and the source
 is larger than 4 GB, a notice appears – FAT32 does not allow larger files. SmartPack also checks
 for enough free space. If a file with the same name already exists in the destination folder,
-SmartPack asks whether to replace it.</p>
+SmartPack asks whether to replace it. It is replaced only when the new file is complete; until
+then the new file is created under the name <code>….part</code>. This also applies to archives.</p>
 <p>A line at the bottom of the page shows whether <code>oscdimg.exe</code> is present. If the file
 is missing, clicking this line opens the instructions for getting it.
 <span class="ui">Save as speed dial</span> to the right puts the current selection on a speed
@@ -178,7 +179,8 @@ time. Without the tick it can be chosen freely with <span class="ui">Save as …
 <li><span class="ui">Password</span>: encrypts the archive. The password is not stored and is
 required for extracting.</li>
 <li><span class="ui">Delete the source after the archive has been created</span>: the source
-folders are deleted only after successful completion, following a confirmation. If files are
+folders are deleted only after successful completion, following a confirmation. The archive is
+always verified in this case, even without the tick in the settings. If files are
 missing from the archive or the verification fails, the source stays unchanged.</li>
 </ul>
 </div>
@@ -268,7 +270,8 @@ on such storage.</p>
 <div class="card">
 <h3>Verify result</h3>
 <p>The tick <span class="ui">Verify the result after creating it</span> in the settings applies
-to 7z and ZIP archives, including speed dial:</p>
+to 7z and ZIP archives, including speed dial. If the source is deleted after creating, the
+archive is always verified:</p>
 <ul>
 <li>Archives are read completely; every file is checked against its checksum. This takes about
 as long as extracting once.</li>
