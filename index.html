@@ -325,6 +325,21 @@
       color: var(--blue);
     }
 
+    /* ── MENTIONS ── */
+    .mentions { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .mention-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 6px;
+      padding: 22px 24px; display: flex; align-items: center; gap: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .mention-icon { flex-shrink: 0; text-align: center; width: 88px; }
+    .mention-icon .em { font-size: 30px; line-height: 1; }
+    .mention-icon .sub { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
+    .mention-body { flex: 1; border-left: 3px solid var(--border); padding-left: 20px; }
+    .mention-body .name { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .mention-body .desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+    .mention-body a { display: inline-block; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 4px; text-decoration: none; }
+
     /* ── FOOTER ── */
     footer {
       background: var(--primary);
@@ -342,6 +357,8 @@
       .header-inner { flex-direction: column; align-items: flex-start; }
       header { padding: 20px; }
       .hero  { padding: 0 20px 28px; }
+      .mention-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .mention-body { border-left: none; padding-left: 0; }
     }
   </style>
 </head>
@@ -571,6 +588,19 @@
         <li>Ergebnis prüfen, gesperrte und nicht lesbare Dateien überspringen, sicher löschen</li>
         <li>Oberfläche mit Seitenleiste, fünf Farbschemata, Deutsch, Englisch und Niederländisch</li>
       </ul>
+    </div>
+  </div>
+
+  <!-- ERWÄHNUNGEN -->
+  <div class="section-title">🏆 Erw&auml;hnungen &amp; Reviews</div>
+  <div class="mentions">
+    <div class="mention-card">
+      <div class="mention-icon"><div class="em">📦</div><div class="sub">Software-<br>Archiv</div></div>
+      <div class="mention-body">
+        <div class="name">WinTotal.de</div>
+        <div class="desc">Im Software-Archiv von WinTotal &ndash; einem der bekanntesten deutschen Portale f&uuml;r Windows-Freeware &ndash; gelistet, beschrieben und von der Redaktion bewertet.</div>
+        <a href="https://www.wintotal.de/download/s-it-smartpack/" target="_blank">→ Zum WinTotal-Eintrag</a>
+      </div>
     </div>
   </div>
 
