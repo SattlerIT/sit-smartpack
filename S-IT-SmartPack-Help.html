@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S-IT-SmartPack – Help</title>
-<link rel="icon" type="image/x-icon" href="s-it-icon140.ico">
+<link rel="icon" type="image/x-icon" href="../s-it-icon140.ico">
 <style>
 :root{--primary:#2C3E50;--red:#E74C3C;--logo:#E63946;--blue:#1F5F99;--green:#1E7A46;
 --orange:#A4520C;--bg:#F4F5F7;--card:#FFFFFF;--line:#E5E7EB;--text:#1F2A37;--text2:#4B5563;
@@ -76,7 +76,7 @@ Recurring tasks sit on speed dial buttons and start with a single click.</p>
 <li><a href="#verify">Verifying results and skipped files</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#files">Program folder and files</a></li>
-<li><a href="#licences">7-Zip and oscdimg.exe</a></li>
+<li><a href="#licences">7-Zip and pycdlib</a></li>
 </ul>
 </div>
 
@@ -94,6 +94,8 @@ progress and the <span class="ui">Log</span> button.</li>
 <span class="ui">Create ISO</span> and <span class="ui">Create archive</span>.</li>
 </ul>
 <p>The number of files and the size of the running operation are shown above the progress bar.
+To the right, two lines show the progress and, below it, the file currently being processed;
+when creating an ISO file, also how much has been written so far.
 The <span class="ui">ESC</span> key cancels a running operation. After each operation a result
 window appears with the button <span class="ui">Open destination folder</span>.</p>
 
@@ -104,7 +106,7 @@ window appears with the button <span class="ui">Open destination folder</span>.<
 destination folder, format and, if you like, a password. Every run puts the date and time into
 the file name, so dated versions build up side by side.</li>
 <li><b>ISO files from folders:</b> Even several folders from different drives end up in a single
-ISO file. A double-click mounts it as a drive in Explorer, on any Windows PC without extra
+ISO file, including files over 4 GB. A double-click mounts it as a drive in Explorer, on any Windows PC without extra
 software.</li>
 <li><b>Restoring via speed dial:</b> The newest version is found automatically, the stored
 password is used and, if you choose, the content is written back to its original location – for
@@ -112,9 +114,9 @@ archives and ISO files alike.</li>
 <li><b>Stored passwords are encrypted:</b> A password stored in the speed dial can only be read
 by the Windows user who stored it, and only on this PC. This applies to the speed dial only:
 the archive itself can be extracted on any PC with the password.</li>
-<li><b>Verify result:</b> On request every archive is read completely and every file is checked
-against its checksum; it is also checked that every file of the source folders is included. For
-ISO files SmartPack compares the number of files read.</li>
+<li><b>Verify result:</b> On request every archive and every ISO file is read completely,
+and for archives every file is also checked against its checksum; it is also checked that every
+file of the source folders is included.</li>
 <li><b>Locked and unreadable files:</b> They are skipped and the operation carries on. At the end
 the result window lists them by type, with a pointer to S-IT-SSD-Check for unreadable files.</li>
 <li><b>Checks before starting:</b> free space, the 4 GB limit of FAT32, a destination folder
@@ -128,9 +130,8 @@ locked; confirmation is by a random number.</li>
 
 <h2 id="iso">Create ISO</h2>
 <p>An ISO file is an image of folders in a single file. Windows mounts it as a drive with a
-double-click; its content can then be read as from a CD or a USB stick. This page needs the
-Microsoft file <code>oscdimg.exe</code> in the program folder –
-<a href="S-IT-SmartPack-oscdimg-EN.html">how to get oscdimg.exe</a>.</p>
+double-click; its content can then be read as from a CD or a USB stick. SmartPack writes the ISO file
+itself.</p>
 <div class="card g">
 <h3>Sources</h3>
 <p><span class="ui">Add</span> puts folders into the list; <span class="ui">Remove</span> or the
@@ -149,23 +150,19 @@ changed. With several source folders it is “Collection”.</li>
 most 32 characters. Umlauts are transcribed for it.</li>
 </ul>
 </div>
-<p><b>Several source folders:</b> They are first copied into a staging folder, which is deleted
-afterwards. SmartPack prefers the fast system drive if there is enough space, otherwise the
-destination drive – in each case directly at the top level with a short name, for example
-<code>C:\_SP12345</code>. This way the paths inside are no longer than at the original. Its
-location is shown above the progress bar during the run, for example “Staging folder on C:\”.</p>
-<p class="note">For technical reasons: Windows allows at most 259 characters for a path. If a path
-in the staging folder would be longer, SmartPack reports this before copying and names the file
-concerned. A single source folder needs no staging folder; neither do 7z and ZIP archives.</p>
+<p><b>Several source folders:</b> They go directly into the ISO file side by side as separate
+folders.</p>
+<p class="note">For technical reasons: in an ISO file a file or folder name may be at most 253
+characters long, and at most 126 with characters outside the Western European character set
+(such as Chinese characters). Windows allows longer names; such files are not included in the
+ISO file and are listed in the result window.</p>
 <p><b>Checked before starting:</b> If the destination drive is formatted with FAT32 and the source
 is larger than 4 GB, a notice appears – FAT32 does not allow larger files. SmartPack also checks
 for enough free space. If a file with the same name already exists in the destination folder,
 SmartPack asks whether to replace it. It is replaced only when the new file is complete; until
 then the new file is created under the name <code>….part</code>. This also applies to archives.</p>
-<p>A line at the bottom of the page shows whether <code>oscdimg.exe</code> is present. If the file
-is missing, clicking this line opens the instructions for getting it.
-<span class="ui">Save as speed dial</span> to the right puts the current selection on a speed
-dial button.</p>
+<p><span class="ui">Save as speed dial</span> at the bottom right puts the current selection
+on a speed dial button.</p>
 
 <h2 id="archive">Create archive</h2>
 <p>An archive combines folders in one compressed file. SmartPack uses the highest compression
@@ -216,7 +213,7 @@ program. Therefore also keep a note of the password in a safe place.</li>
 one.</p>
 <p>With one source folder the file is named after that folder, with several source folders after
 the label. If a drive is not connected, SmartPack reports this before starting. Grey text means:
-free, or an ISO speed dial while the ISO function is switched off.</p>
+free.</p>
 
 <h2 id="extract">Extract archive</h2>
 <p>This page extracts 7z, ZIP and ISO files.</p>
@@ -270,20 +267,17 @@ on such storage.</p>
 <div class="card">
 <h3>Verify result</h3>
 <p>The tick <span class="ui">Verify the result after creating it</span> in the settings applies
-to 7z and ZIP archives, including speed dial. If the source is deleted after creating, the
-archive is always verified:</p>
+to ISO files as well as 7z and ZIP archives, including speed dial. If the source is deleted after
+creating, the archive is always verified:</p>
 <ul>
-<li>Archives are read completely; every file is checked against its checksum. This takes about
-as long as extracting once.</li>
+<li>The result is read completely; for archives every file is also checked against its
+checksum. This takes about as long as extracting once.</li>
 <li>In addition, SmartPack checks that every file of the source folders is included in the
-archive.</li>
+result.</li>
 </ul>
 <p>The result window then shows, for example, “Verification passed: 1,234 files, 4.2 GB”. If the
 verification fails, the missing files are listed and a selected deletion of the source does not
 take place.</p>
-<p>For ISO files the final message of <code>oscdimg.exe</code> counts. SmartPack writes it to the
-log together with the number of files oscdimg.exe has read. If this number is lower than its own
-count, the result window points this out.</p>
 </div>
 <div class="card">
 <h3>Locked and unreadable files</h3>
@@ -298,8 +292,16 @@ separately as</p>
 <span class="ui">S-IT-SSD-Check</span>, which leads to the
 <a href="https://sattlerit.github.io/sit-ssd-check/">S-IT-SSD-Check page</a>. The complete list is
 in the log.</p>
+<p>When creating an ISO file, SmartPack reads the files itself. If a file fails while being
+read, the ISO file is written a second time without this file; the operation then takes
+correspondingly longer. If a file is changed while the ISO file is being created, for example by
+an open program, the result window lists it separately.</p>
 <p class="note">When creating archives, 7-Zip reads the files itself. If a read hangs there,
 <span class="ui">Cancel</span> helps; the skipped files are still determined and reported.</p>
+<p><b>Linked folders:</b> Some folders only point to another folder, for example
+“My Pictures” in older user profiles. SmartPack does not include such links in ISO files and
+archives and does not report them as skipped. The folder they point to is included if it is
+itself located in a source folder.</p>
 </div>
 
 <h2 id="settings">Settings</h2>
@@ -312,10 +314,6 @@ the bottom right.</p>
 <li><span class="ui">Colour scheme</span>: five matched schemes from light to dark;
 <span class="ui">Reset colours</span> selects “Muted” again.</li>
 <li><span class="ui">Verify result</span>: see above.</li>
-<li><span class="ui">ISO function</span>: when switched off, the page
-<span class="ui">Create ISO</span> and the ISO choice when assigning a speed dial are hidden.
-Assigned ISO speed dials remain stored. If <code>oscdimg.exe</code> is missing at the first
-start, SmartPack offers to switch the function off.</li>
 </ul>
 <p>Display size, language and colour scheme take effect after a program restart; SmartPack
 offers it right away.</p>
@@ -325,30 +323,35 @@ offers it right away.</p>
 <ul>
 <li><code>S-IT-SP-Start.exe</code> starts the program.</li>
 <li><code>S-IT-SmartPack_Prog</code> contains the program, <code>7z.exe</code> and
-<code>7z.dll</code>, the language packs and this help. <code>oscdimg.exe</code> also belongs
-here.</li>
+<code>7z.dll</code>, the library <code>pycdlib</code>, the language packs and this help.</li>
 <li><code>S-IT-SmartPack.ini</code> in the same folder stores settings and speed dial.</li>
 <li><code>S-IT-SmartPack.log</code> records every operation with command, duration and, where
-applicable, the skipped files; the <span class="ui">Log</span> button opens it.</li>
+applicable, the skipped files; the most recent operation is at the top. When creating an ISO
+file, the progress is entered every 30 seconds, also while the operation is not advancing. Once
+the file exceeds 2 MB, the oldest operations are moved to <code>S-IT-SmartPack.log.1</code>.
+The <span class="ui">Log</span> button opens the file.</li>
 <li><code>License-Disclaimer</code> contains the licence and disclaimer.</li>
 </ul>
 </div>
 <p>The whole folder can be moved or copied to another PC. Speed dial passwords stored there are
 asked for again at the first start.</p>
 
-<h2 id="licences">7-Zip and oscdimg.exe</h2>
+<h2 id="licences">7-Zip and pycdlib</h2>
 <p><b>7-Zip:</b> SmartPack uses 7-Zip by Igor Pavlov (<code>7z.exe</code>, <code>7z.dll</code>)
 for packing and extracting. 7-Zip is free software under the GNU LGPL; some parts are under the
 BSD licence and the unRAR licence restriction. The complete licence text is in the file
 <code>7-Zip-License.txt</code> in the <code>License-Disclaimer</code> folder. Program and source
 code: <a href="https://www.7-zip.org/">www.7-zip.org</a>.</p>
-<p><b>oscdimg.exe</b> is a Microsoft program and is not supplied with SmartPack.
-<a href="S-IT-SmartPack-oscdimg-EN.html">How to get oscdimg.exe</a>.</p>
+<p><b>pycdlib:</b> SmartPack writes ISO files with the program library pycdlib by Chris
+Lalancette. pycdlib is free software under the GNU LGPL 2.1 and is included unchanged as a
+separate folder <code>pycdlib</code> in the program folder. The licence text is in the file
+<code>pycdlib-License.txt</code> in the <code>License-Disclaimer</code> folder. Source code:
+<a href="https://github.com/clalancette/pycdlib">github.com/clalancette/pycdlib</a>.</p>
 <p class="top"><a href="#">Back to top</a></p>
 
 </main>
 <footer>
-  © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Author: Hans Udo Sattler &nbsp;•&nbsp; S-IT-SmartPack v3.0<br>
+  © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Author: Hans Udo Sattler &nbsp;•&nbsp; S-IT-SmartPack v3.1<br>
   <a href="https://sattlerit.github.io/sit-smartpack/">Project page</a>
   <a href="https://sattlerit.github.io/sattlerit-tools/">Tool overview</a>
   <a href="https://sattlerit.github.io/sattlerit-tools/impressum.html">Imprint</a>

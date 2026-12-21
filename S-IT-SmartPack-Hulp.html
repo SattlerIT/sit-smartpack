@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S-IT-SmartPack – Help</title>
-<link rel="icon" type="image/x-icon" href="s-it-icon140.ico">
+<link rel="icon" type="image/x-icon" href="../s-it-icon140.ico">
 <style>
 :root{--primary:#2C3E50;--red:#E74C3C;--logo:#E63946;--blue:#1F5F99;--green:#1E7A46;
 --orange:#A4520C;--bg:#F4F5F7;--card:#FFFFFF;--line:#E5E7EB;--text:#1F2A37;--text2:#4B5563;
@@ -76,7 +76,7 @@ Terugkerende taken staan op snelkeuzeknoppen en starten met één klik.</p>
 <li><a href="#controleren">Resultaat controleren en overgeslagen bestanden</a></li>
 <li><a href="#instellingen">Instellingen</a></li>
 <li><a href="#bestanden">Programmamap en bestanden</a></li>
-<li><a href="#licenties">7-Zip en oscdimg.exe</a></li>
+<li><a href="#licenties">7-Zip en pycdlib</a></li>
 </ul>
 </div>
 
@@ -94,6 +94,8 @@ en de knop <span class="ui">Log</span>.</li>
 <span class="ui">ISO maken</span> en <span class="ui">Archief maken</span>.</li>
 </ul>
 <p>Boven de voortgangsbalk staan het aantal bestanden en de grootte van de lopende bewerking.
+Rechts daarvan tonen twee regels de voortgang en daaronder het bestand dat op dat moment wordt
+verwerkt; bij het maken van een ISO-bestand ook hoeveel er al is geschreven.
 De toets <span class="ui">ESC</span> annuleert een lopende bewerking. Na elke bewerking verschijnt
 een resultaatvenster met de knop <span class="ui">Doelmap openen</span>.</p>
 
@@ -104,7 +106,7 @@ een resultaatvenster met de knop <span class="ui">Doelmap openen</span>.</p>
 formaat en desgewenst een wachtwoord. Elke run krijgt datum en tijd in de bestandsnaam, zo
 ontstaan gedateerde versies naast elkaar.</li>
 <li><b>ISO-bestanden uit mappen:</b> Ook meerdere mappen van verschillende stations komen in één
-ISO-bestand. Een dubbelklik koppelt het in Verkenner als station, op elke Windows-pc zonder extra
+ISO-bestand, ook met bestanden groter dan 4 GB. Een dubbelklik koppelt het in Verkenner als station, op elke Windows-pc zonder extra
 software.</li>
 <li><b>Terughalen via snelkeuze:</b> De nieuwste versie wordt zelf gevonden, het opgeslagen
 wachtwoord gebruikt en de inhoud desgewenst naar de oorspronkelijke locatie teruggeschreven –
@@ -112,9 +114,9 @@ voor archieven en ISO-bestanden.</li>
 <li><b>Opgeslagen wachtwoorden versleuteld:</b> Een wachtwoord in de snelkeuze is alleen leesbaar
 voor de Windows-gebruiker die het heeft opgeslagen, en alleen op deze pc. Dat geldt alleen voor
 de snelkeuze: het archief zelf is met het wachtwoord op elke pc uit te pakken.</li>
-<li><b>Resultaat controleren:</b> Desgewenst wordt elk archief volledig gelezen en elk bestand aan
-de hand van zijn controlesom gecontroleerd; bovendien wordt gecontroleerd of elk bestand van de
-bronmappen aanwezig is. Bij ISO-bestanden vergelijkt SmartPack het aantal gelezen bestanden.</li>
+<li><b>Resultaat controleren:</b> Desgewenst wordt elk archief en elk ISO-bestand volledig
+gelezen en bij archieven elk bestand bovendien aan de hand van zijn controlesom gecontroleerd;
+daarnaast wordt gecontroleerd of elk bestand van de bronmappen aanwezig is.</li>
 <li><b>Vergrendelde en onleesbare bestanden:</b> Ze worden overgeslagen, de bewerking gaat door.
 Aan het eind staan ze naar soort gescheiden in het resultaatvenster, bij onleesbare bestanden
 met een verwijzing naar S-IT-SSD-Check.</li>
@@ -128,9 +130,8 @@ en gebruikersmappen zijn vergrendeld; bevestigen gaat met een willekeurig getal.
 
 <h2 id="iso">ISO maken</h2>
 <p>Een ISO-bestand is een kopie van mappen in één bestand. Windows koppelt het met een dubbelklik
-als station; de inhoud is dan te lezen zoals van een cd of een USB-stick. Voor deze pagina is het
-Microsoft-bestand <code>oscdimg.exe</code> in de programmamap nodig –
-<a href="S-IT-SmartPack-oscdimg-NL.html">zo verkrijgt u oscdimg.exe</a>.</p>
+als station; de inhoud is dan te lezen zoals van een cd of een USB-stick. SmartPack schrijft het
+ISO-bestand zelf.</p>
 <div class="card g">
 <h3>Bronnen</h3>
 <p>Met <span class="ui">Toevoegen</span> komen mappen in de lijst, met
@@ -150,24 +151,19 @@ worden gewijzigd. Bij meerdere bronmappen luidt hij „Verzameling”.</li>
 32 tekens. Umlauten worden daarvoor omgezet.</li>
 </ul>
 </div>
-<p><b>Meerdere bronmappen:</b> Ze worden eerst naar een tussenmap gekopieerd, die daarna weer
-wordt verwijderd. SmartPack zet die bij voorkeur op het snelle systeemstation als daar genoeg
-ruimte is, anders op het doelstation – telkens direct op het hoogste niveau met een korte naam,
-bijvoorbeeld <code>C:\_SP12345</code>. Zo worden de paden daarin niet langer dan bij het
-origineel. Waar hij staat, ziet u tijdens de run boven de voortgangsbalk, bijvoorbeeld
-„Tussenmap op C:\”.</p>
-<p class="note">Technisch is het zo: Windows staat voor een pad maximaal 259 tekens toe. Zou een
-pad in de tussenmap langer worden, dan meldt SmartPack dat vóór het kopiëren en noemt het
-betreffende bestand. Eén bronmap heeft geen tussenmap nodig; 7z- en ZIP-archieven ook niet.</p>
+<p><b>Meerdere bronmappen:</b> Ze komen rechtstreeks naast elkaar als eigen mappen in het
+ISO-bestand.</p>
+<p class="note">Technisch is het zo: in een ISO-bestand mag een bestands- of mapnaam maximaal 253
+tekens lang zijn, met tekens buiten de West-Europese tekenset (zoals Chinese tekens) maximaal
+126. Windows staat langere namen toe; zulke bestanden komen niet in het ISO-bestand en worden in
+het resultaatvenster genoemd.</p>
 <p><b>Vóór de start gecontroleerd:</b> Is het doelstation met FAT32 geformatteerd en de bron
 groter dan 4 GB, dan verschijnt een melding – FAT32 staat geen grotere bestanden toe. Ook wordt
 gecontroleerd of er genoeg ruimte vrij is. Staat er in de doelmap al een bestand met dezelfde
 naam, dan vraagt SmartPack of het moet worden vervangen. Het wordt pas vervangen wanneer het
 nieuwe bestand klaar is; tot dan ontstaat dit onder de naam <code>….part</code>. Dat geldt ook
 voor archieven.</p>
-<p>Onderaan de pagina toont een regel of <code>oscdimg.exe</code> aanwezig is. Ontbreekt het
-bestand, dan opent een klik op deze regel de handleiding om het te verkrijgen. Met
-<span class="ui">Als snelkeuze opslaan</span> rechts daarnaast komt de selectie op een
+<p>Met <span class="ui">Als snelkeuze opslaan</span> rechtsonder komt de selectie op een
 snelkeuzeknop.</p>
 
 <h2 id="archief">Archief maken</h2>
@@ -219,7 +215,7 @@ inpakprogramma. Noteer het wachtwoord daarom ook op een veilige plek.</li>
 welke.</p>
 <p>Bij een snelkeuze met één bronmap heet het bestand zoals die map, bij meerdere bronmappen zoals
 het opschrift. Is een station niet aangesloten, dan meldt SmartPack dat vóór de start. Grijze
-tekst betekent: vrij, of een ISO-snelkeuze terwijl de ISO-functie is uitgeschakeld.</p>
+tekst betekent: vrij.</p>
 
 <h2 id="uitpakken">Archief uitpakken</h2>
 <p>Deze pagina pakt 7z-, ZIP- en ISO-bestanden uit.</p>
@@ -277,19 +273,16 @@ zodra een item op zo'n opslag staat.</p>
 <div class="card">
 <h3>Resultaat controleren</h3>
 <p>Het vinkje <span class="ui">Resultaat na het maken controleren</span> in de instellingen geldt
-voor 7z- en ZIP-archieven, ook bij de snelkeuze. Wordt de bron na het maken verwijderd, dan
-wordt altijd gecontroleerd:</p>
+voor ISO-bestanden en voor 7z- en ZIP-archieven, ook bij de snelkeuze. Wordt de bron na het
+maken verwijderd, dan wordt altijd gecontroleerd:</p>
 <ul>
-<li>Archieven worden volledig gelezen; elk bestand wordt aan de hand van zijn controlesom
-gecontroleerd. Dat duurt ongeveer even lang als één keer uitpakken.</li>
-<li>Bovendien wordt gecontroleerd of elk bestand van de bronmappen in het archief staat.</li>
+<li>Het resultaat wordt volledig gelezen; bij archieven wordt elk bestand bovendien aan de hand
+van zijn controlesom gecontroleerd. Dat duurt ongeveer even lang als één keer uitpakken.</li>
+<li>Bovendien wordt gecontroleerd of elk bestand van de bronmappen in het resultaat staat.</li>
 </ul>
 <p>Het resultaatvenster toont dan bijvoorbeeld „Controle geslaagd: 1.234 bestanden, 4,2 GB”.
 Is de controle niet geslaagd, dan worden de ontbrekende bestanden genoemd en vindt een gekozen
 verwijdering van de bron niet plaats.</p>
-<p>Bij ISO-bestanden telt de eindmelding van <code>oscdimg.exe</code>. SmartPack zet die in het
-log, samen met het aantal bestanden dat oscdimg.exe heeft gelezen. Is dat aantal lager dan de
-eigen telling, dan wijst het resultaatvenster daarop.</p>
 </div>
 <div class="card">
 <h3>Vergrendelde en onleesbare bestanden</h3>
@@ -304,9 +297,17 @@ staan de overgeslagen bestanden apart als</p>
 biedt dan de knop <span class="ui">S-IT-SSD-Check</span>, die naar de
 <a href="https://sattlerit.github.io/sit-ssd-check/">pagina van S-IT-SSD-Check</a> leidt. De
 volledige lijst staat in het log.</p>
+<p>Bij het maken van een ISO-bestand leest SmartPack de bestanden zelf. Valt daarbij een
+bestand uit, dan wordt het ISO-bestand een tweede keer zonder dit bestand geschreven; de
+bewerking duurt dan navenant langer. Wordt een bestand tijdens het maken gewijzigd, bijvoorbeeld
+door een geopend programma, dan noemt het resultaatvenster het apart.</p>
 <p class="note">Bij het maken van archieven leest 7-Zip de bestanden zelf. Blijft een leesactie
 daar hangen, dan helpt <span class="ui">Annuleren</span>; de overgeslagen bestanden worden toch
 bepaald en gemeld.</p>
+<p><b>Gekoppelde mappen:</b> Sommige mappen verwijzen alleen naar een andere map, bijvoorbeeld
+„Mijn afbeeldingen” in oudere gebruikersprofielen. SmartPack neemt zulke koppelingen niet op in
+ISO-bestanden en archieven en meldt ze niet als overgeslagen. De map waarnaar ze verwijzen, wordt
+opgenomen als die zelf in een bronmap staat.</p>
 </div>
 
 <h2 id="instellingen">Instellingen</h2>
@@ -319,10 +320,6 @@ vlag rechtsonder.</p>
 <li><span class="ui">Kleurenschema</span>: vijf op elkaar afgestemde schema's van licht tot
 donker; <span class="ui">Kleuren herstellen</span> kiest weer „Gedempt”.</li>
 <li><span class="ui">Resultaat controleren</span>: zie hierboven.</li>
-<li><span class="ui">ISO-functie</span>: uitgeschakeld worden de pagina
-<span class="ui">ISO maken</span> en de keuze ISO bij het toewijzen van de snelkeuze verborgen.
-Toegewezen ISO-snelkeuzes blijven bewaard. Ontbreekt <code>oscdimg.exe</code> bij de eerste
-start, dan biedt SmartPack aan de functie uit te schakelen.</li>
 </ul>
 <p>Weergavegrootte, taal en kleurenschema worden van kracht na een herstart van het programma;
 SmartPack biedt die meteen aan.</p>
@@ -332,29 +329,35 @@ SmartPack biedt die meteen aan.</p>
 <ul>
 <li><code>S-IT-SP-Start.exe</code> start het programma.</li>
 <li><code>S-IT-SmartPack_Prog</code> bevat het programma, <code>7z.exe</code> en
-<code>7z.dll</code>, de taalpakketten en deze help. Ook <code>oscdimg.exe</code> hoort hier.</li>
+<code>7z.dll</code>, de bibliotheek <code>pycdlib</code>, de taalpakketten en deze help.</li>
 <li><code>S-IT-SmartPack.ini</code> in dezelfde map bewaart instellingen en snelkeuze.</li>
 <li><code>S-IT-SmartPack.log</code> legt elke bewerking vast met opdracht, duur en eventueel de
-overgeslagen bestanden; de knop <span class="ui">Log</span> opent het bestand.</li>
+overgeslagen bestanden; de nieuwste bewerking staat bovenaan. Bij het maken van een ISO-bestand
+wordt elke 30 seconden de stand vastgelegd, ook als de bewerking op dat moment niet vordert.
+Wordt het bestand groter dan 2 MB, dan worden de oudste bewerkingen verplaatst naar
+<code>S-IT-SmartPack.log.1</code>. De knop <span class="ui">Log</span> opent het bestand.</li>
 <li><code>License-Disclaimer</code> bevat licentie en disclaimer.</li>
 </ul>
 </div>
 <p>De hele map kan worden verplaatst of naar een andere pc gekopieerd. Daar opgeslagen
 snelkeuzewachtwoorden worden bij de eerste start opnieuw gevraagd.</p>
 
-<h2 id="licenties">7-Zip en oscdimg.exe</h2>
+<h2 id="licenties">7-Zip en pycdlib</h2>
 <p><b>7-Zip:</b> SmartPack gebruikt voor inpakken en uitpakken 7-Zip van Igor Pavlov
 (<code>7z.exe</code>, <code>7z.dll</code>). 7-Zip is vrije software onder de GNU LGPL; sommige
 delen vallen onder de BSD-licentie en de unRAR-licentiebeperking. De volledige licentietekst staat
 in het bestand <code>7-Zip-License.txt</code> in de map <code>License-Disclaimer</code>. Programma
 en broncode: <a href="https://www.7-zip.org/">www.7-zip.org</a>.</p>
-<p><b>oscdimg.exe</b> is een programma van Microsoft en wordt niet met SmartPack meegeleverd.
-<a href="S-IT-SmartPack-oscdimg-NL.html">Zo verkrijgt u oscdimg.exe</a>.</p>
+<p><b>pycdlib:</b> ISO-bestanden schrijft SmartPack met de programmabibliotheek pycdlib van
+Chris Lalancette. pycdlib is vrije software onder de GNU LGPL 2.1 en staat ongewijzigd als
+eigen map <code>pycdlib</code> in de programmamap. De licentietekst staat in het bestand
+<code>pycdlib-License.txt</code> in de map <code>License-Disclaimer</code>. Broncode:
+<a href="https://github.com/clalancette/pycdlib">github.com/clalancette/pycdlib</a>.</p>
 <p class="top"><a href="#">Naar boven</a></p>
 
 </main>
 <footer>
-  © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Auteur: Hans Udo Sattler &nbsp;•&nbsp; S-IT-SmartPack v3.0<br>
+  © 2026 Sattler IT-Service, Greifenstein &nbsp;•&nbsp; Auteur: Hans Udo Sattler &nbsp;•&nbsp; S-IT-SmartPack v3.1<br>
   <a href="https://sattlerit.github.io/sit-smartpack/">Projectpagina</a>
   <a href="https://sattlerit.github.io/sattlerit-tools/">Tooloverzicht</a>
   <a href="https://sattlerit.github.io/sattlerit-tools/impressum.html">Colofon</a>

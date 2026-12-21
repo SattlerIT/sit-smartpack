@@ -390,7 +390,7 @@
       <div style="margin-top:16px;">
         <a href="https://github.com/SattlerIT/sit-smartpack/releases" class="btn-secondary" style="margin-left:0;">Alle Versionen</a>
       </div>
-      <span class="btn-hint">Version 3.0 · Deutsch, English, Nederlands · ZIP entpacken und starten, kein Setup nötig</span>
+      <span class="btn-hint">Version 3.1 · Deutsch, English, Nederlands · ZIP entpacken und starten, kein Setup nötig</span>
     </div>
     <div class="hero-screenshot">
       <img src="Screenshots/1_SP-Hero_ISO.png" alt="S-IT-SmartPack – Seite ISO erstellen mit Kurzwahl-Knöpfen">
@@ -423,7 +423,7 @@
     <div class="card">
       <div class="card-icon">💿</div>
       <h3>ISO-Dateien aus Ordnern</h3>
-      <p>Auch mehrere Ordner von verschiedenen Laufwerken landen in einer einzigen ISO-Datei. Ein Doppelklick bindet sie im Explorer als Laufwerk ein, auf jedem Windows-PC ohne Zusatzprogramm.</p>
+      <p>Auch mehrere Ordner von verschiedenen Laufwerken landen in einer einzigen ISO-Datei, auch mit Dateien über 4 GB. Ein Doppelklick bindet sie im Explorer als Laufwerk ein, auf jedem Windows-PC ohne Zusatzprogramm.</p>
     </div>
     <div class="card">
       <div class="card-icon">🗜</div>
@@ -443,7 +443,7 @@
     <div class="card">
       <div class="card-icon">✅</div>
       <h3>Ergebnis prüfen</h3>
-      <p>Auf Wunsch wird jedes 7z- und ZIP-Archiv vollständig gelesen, jede Datei anhand ihrer Prüfsumme kontrolliert und geprüft, ob jede Datei der Quellordner enthalten ist. Bei ISO-Dateien vergleicht SmartPack die Zahl der gelesenen Dateien.</p>
+      <p>Auf Wunsch wird jede ISO-Datei und jedes 7z- und ZIP-Archiv vollständig gelesen und geprüft, ob jede Datei der Quellordner enthalten ist. Bei Archiven wird zusätzlich jede Datei anhand ihrer Prüfsumme kontrolliert.</p>
     </div>
     <div class="card">
       <div class="card-icon">⏭</div>
@@ -453,7 +453,7 @@
     <div class="card">
       <div class="card-icon">🧮</div>
       <h3>Prüfungen vor dem Start</h3>
-      <p>Freier Speicher, die 4-GB-Grenze von FAT32, ein Zielordner innerhalb der Quelle und gleichnamige Quellordner werden erkannt, bevor etwas geschrieben wird.</p>
+      <p>Freier Speicher und die 4-GB-Grenze von FAT32 (bei ISO-Dateien), ein Zielordner innerhalb der Quelle und gleichnamige Quellordner werden erkannt, bevor etwas geschrieben wird.</p>
     </div>
     <div class="card">
       <div class="card-icon">🗑</div>
@@ -479,36 +479,32 @@
 
   <!-- ISO-HINWEIS -->
   <div class="info-box">
-    <strong>Für die ISO-Funktion</strong> wird die Microsoft-Datei <em>oscdimg.exe</em> benötigt. Sie gehört zum kostenlosen Windows ADK und ist nicht im Paket enthalten.
-    <a href="S-IT-SmartPack-oscdimg.html" style="color:var(--blue)">So erhalten Sie oscdimg.exe</a>.
-    Alle übrigen Funktionen arbeiten ohne sie.
+    <strong>ISO-Dateien</strong> schreibt SmartPack selbst &ndash; ohne Zusatzprogramm, auch mit
+    Dateien über 4 GB und mit mehreren Quellordnern von verschiedenen Laufwerken.
   </div>
 
   <!-- SPRACHEN -->
   <div class="section-title">🌍 Sprachen</div>
   <p style="font-size:14px; margin-bottom:16px;">
     S-IT-SmartPack gibt es auf Deutsch, Englisch und Niederländisch. Die Sprache lässt sich jederzeit
-    in den Einstellungen umstellen; Hilfe und Anleitung zu oscdimg.exe liegen in allen drei Sprachen vor.
+    in den Einstellungen umstellen; die Hilfe liegt in allen drei Sprachen vor.
   </p>
 
   <div class="cards">
     <div class="card">
       <div class="card-icon">🇩🇪</div>
       <h3>Deutsch</h3>
-      <p><a href="S-IT-SmartPack-Hilfe.html" style="color:var(--blue)">Hilfe &amp; Dokumentation</a><br>
-         <a href="S-IT-SmartPack-oscdimg.html" style="color:var(--blue)">oscdimg.exe beschaffen</a></p>
+      <p><a href="S-IT-SmartPack-Hilfe.html" style="color:var(--blue)">Hilfe &amp; Dokumentation</a></p>
     </div>
     <div class="card">
       <div class="card-icon">🇬🇧</div>
       <h3>English</h3>
-      <p><a href="S-IT-SmartPack-Help.html" style="color:var(--blue)">Help &amp; documentation</a><br>
-         <a href="S-IT-SmartPack-oscdimg-EN.html" style="color:var(--blue)">Getting oscdimg.exe</a></p>
+      <p><a href="S-IT-SmartPack-Help.html" style="color:var(--blue)">Help &amp; documentation</a></p>
     </div>
     <div class="card">
       <div class="card-icon">🇳🇱</div>
       <h3>Nederlands</h3>
-      <p><a href="S-IT-SmartPack-Hulp.html" style="color:var(--blue)">Help &amp; documentatie</a><br>
-         <a href="S-IT-SmartPack-oscdimg-NL.html" style="color:var(--blue)">oscdimg.exe verkrijgen</a></p>
+      <p><a href="S-IT-SmartPack-Hulp.html" style="color:var(--blue)">Help &amp; documentatie</a></p>
     </div>
   </div>
 
@@ -554,8 +550,7 @@
     <tr><td>Sprachen</td><td>Deutsch, Englisch, Niederländisch &ndash; im Programm umstellbar, Hilfe in allen drei Sprachen</td></tr>
     <tr><td>Rechte</td><td>Keine Administratorrechte erforderlich</td></tr>
     <tr><td>Installation</td><td>Nicht erforderlich &ndash; portabel, direkt aus dem Ordner startbar</td></tr>
-    <tr><td>ISO-Funktion</td><td>Benötigt <em>oscdimg.exe</em> von Microsoft (nicht enthalten) &ndash; <a href="S-IT-SmartPack-oscdimg.html" style="color:var(--blue)">Anleitung</a></td></tr>
-    <tr><td>Lieferumfang</td><td><em>S-IT-SP-Start.exe</em> zum Starten, Ordner <em>S-IT-SmartPack_Prog</em> (Programm, <em>7z.exe</em> und <em>7z.dll</em>, Unterordner <em>Lang</em> für die Sprachpakete und <em>Help</em> für die Hilfe in drei Sprachen) und Ordner <em>License-Disclaimer</em> (Lizenz, Haftungsausschluss und 7-Zip-Lizenz)</td></tr>
+    <tr><td>Lieferumfang</td><td><em>S-IT-SP-Start.exe</em> zum Starten, Ordner <em>S-IT-SmartPack_Prog</em> (Programm, <em>7z.exe</em> und <em>7z.dll</em>, Unterordner <em>pycdlib</em> für ISO-Dateien, <em>Lang</em> für die Sprachpakete und <em>Help</em> für die Hilfe in drei Sprachen) und Ordner <em>License-Disclaimer</em> (Lizenz, Haftungsausschluss, Lizenzen von 7-Zip und pycdlib)</td></tr>
   </table>
 
   <!-- SICHERHEITSHINWEIS -->
@@ -573,23 +568,34 @@
     werden ausschließlich über die offizielle GitHub-Seite veröffentlicht.
     <strong>Tipp:</strong> Nach der ersten Freigabe läuft das Tool in der Regel dauerhaft
     ohne weitere Warnmeldungen.
+    <br><br><strong>Prüfsumme (SHA-256) von <em>sit-smartpack.zip</em>, Version 3.1:</strong><br>
+    <code style="word-break:break-all">8b155179292edbf64cecc2c1294795d35cbc26ac22e7e1b7d35656e5615a293f</code><br>
+    Damit lässt sich prüfen, ob die heruntergeladene Datei unverändert ist: in der PowerShell
+    <code>Get-FileHash sit-smartpack.zip</code> eingeben und die angezeigte Zahl vergleichen.
   </div>
 
   <!-- CHANGELOG -->
   <div class="section-title">📋 Changelog</div>
   <div class="changelog">
     <div class="changelog-entry">
-      <div class="changelog-version">v3.0 <span>Oktober 2026</span></div>
+      <div class="changelog-version">v3.1 <span>Dezember 2026</span></div>
       <ul>
-        <li>Erste veröffentlichte Version</li>
-        <li>ISO-Dateien sowie 7z- und ZIP-Archive aus einem oder mehreren Ordnern, auch von verschiedenen Laufwerken</li>
-        <li>Zehn Kurzwahl-Knöpfe für feste Aufgaben, Passwörter verschlüsselt gespeichert</li>
-        <li>Archive und ISO-Dateien entpacken, per Kurzwahl auch an den ursprünglichen Ort</li>
-        <li>Ergebnis prüfen, gesperrte und nicht lesbare Dateien überspringen, sicher löschen</li>
-        <li>Oberfläche mit Seitenleiste, fünf Farbschemata, Deutsch, Englisch und Niederländisch</li>
+        <li>ISO-Dateien schreibt SmartPack selbst &ndash; die Microsoft-Datei <em>oscdimg.exe</em> wird nicht mehr benötigt</li>
+        <li>Mehrere Quellordner kommen direkt in die ISO-Datei, schneller und ohne zusätzlichen Speicherplatz; Dateien über 4 GB sind möglich</li>
+        <li>„Ergebnis prüfen“ gilt jetzt auch für ISO-Dateien</li>
+        <li>Eine vorhandene Datei gleichen Namens bleibt erhalten, bis die neue Datei fertig ist</li>
+        <li>Wird die Quelle nach dem Erstellen gelöscht, wird das Archiv vorher immer geprüft</li>
+        <li>Knopf „Leeren“ für die Liste der Quellordner; „Zielordner öffnen“ markiert die neue Datei</li>
+        <li>ISO-Dateien entstehen deutlich schneller, vor allem von Netzlaufwerken und bei vielen kleinen Dateien</li>
+        <li>Über dem Fortschrittsbalken steht die Datei, die gerade bearbeitet wird, bei ISO-Dateien außerdem, wie viel bereits geschrieben ist</li>
+        <li>Im Log steht der neueste Vorgang oben</li>
+        <li>Verknüpfte Ordner wie „Eigene Bilder“ werden nicht mehr als Fehler gemeldet</li>
+        <li>7-Zip auf Version 26.06 aktualisiert</li>
       </ul>
     </div>
   </div>
+
+  <p style="font-size:13px; margin:8px 0 32px;">Frühere Versionen: <a href="https://github.com/SattlerIT/sit-smartpack/releases" style="color:var(--blue)">Releases auf GitHub</a></p>
 
   <!-- ERWÄHNUNGEN -->
   <div class="section-title">🏆 Erw&auml;hnungen &amp; Reviews</div>
