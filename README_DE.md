@@ -15,6 +15,13 @@ Ordner packen, entpacken und sicher löschen – kostenloses Windows-Werkzeug vo
 
 `sit-smartpack.zip` unter [Releases](https://github.com/SattlerIT/sit-smartpack/releases) herunterladen, entpacken und `S-IT-SP-Start.exe` starten. Keine Installation, keine Administratorrechte nötig.
 
+## Handbuch
+
+Das Handbuch erklärt das Prinzip der Kurzwahl, die Wahl zwischen ISO, 7z und ZIP, die gespeicherten Passwörter, das Log und alle Meldungen:
+[S-IT-SmartPack-Handbuch-v3.1.pdf](S-IT-SmartPack-Handbuch-v3.1.pdf) (Deutsch) · [S-IT-SmartPack-Manual-v3.1.pdf](S-IT-SmartPack-Manual-v3.1.pdf) (English)
+
+Projektseite: https://sattlerit.github.io/sit-smartpack/
+
 ## Lizenz
 
 Freeware – kostenlose Nutzung und Weitergabe erlaubt. 7-Zip von Igor Pavlov und die Bibliothek pycdlib von Chris Lalancette werden unter der GNU LGPL verwendet; siehe Ordner `License-Disclaimer` im Paket.

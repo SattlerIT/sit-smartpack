@@ -15,6 +15,13 @@ Pack, extract and securely delete folders – free Windows tool by Sattler IT-Se
 
 Download `sit-smartpack.zip` from [Releases](https://github.com/SattlerIT/sit-smartpack/releases), extract it and run `S-IT-SP-Start.exe`. No installation, no administrator rights required.
 
+## Manual
+
+The manual explains the speed dial principle, the choice between ISO, 7z and ZIP, the stored passwords, the log and all messages:
+[S-IT-SmartPack-Manual-v3.1.pdf](S-IT-SmartPack-Manual-v3.1.pdf) (English) · [S-IT-SmartPack-Handbuch-v3.1.pdf](S-IT-SmartPack-Handbuch-v3.1.pdf) (Deutsch)
+
+Project page: https://sattlerit.github.io/sit-smartpack/
+
 ## License
 
 Freeware – free use and redistribution permitted. 7-Zip by Igor Pavlov and the library pycdlib by Chris Lalancette are used under the GNU LGPL; see the folder `License-Disclaimer` in the package.
